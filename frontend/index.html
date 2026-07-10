@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLM 5.2 Legal Ontology Copilot Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Vis-Network JS for Graph Drawing -->
+    <script type="text/javascript" src="vis-network.min.js"></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+                <div class="logo-text">
+                    <h1>GLM 5.2 Legal Ontology</h1>
+                    <span>Precision Brain Maps & Connections</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="project-selector-wrapper">
+                    <label for="project-dropdown"><i class="fa-solid fa-folder-closed"></i> Case:</label>
+                    <select id="project-dropdown">
+                        <!-- Loaded dynamically -->
+                    </select>
+                    <button id="new-project-btn" class="btn-icon" title="Create New Case/Client"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="status-indicator">
+                    <span class="indicator-dot online"></span>
+                    <span class="status-label">GLM-5.2 Active</span>
+                </div>
+                <button id="byok-btn" class="btn btn-secondary" title="Configure NVIDIA NIM API Key">
+                    <i class="fa-solid fa-key"></i> <span>API Configuration</span>
+                </button>
+                <button id="clear-db-btn" class="btn btn-danger" title="Clear entire database">
+                    <i class="fa-solid fa-trash-can"></i> <span>Clear Database</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="app-body">
+            <!-- Left Panel: Graph & Controls -->
+            <section class="panel-left">
+                <!-- Toolbar -->
+                <div class="graph-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="entity-search" placeholder="Search entities or claims...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-type">Type:</label>
+                        <select id="filter-type">
+                            <option value="ALL">All Categories</option>
+                            <option value="Person">Person</option>
+                            <option value="Organization">Organization</option>
+                            <option value="Agreement">Agreement</option>
+                            <option value="Asset">Asset</option>
+                            <option value="Claim">Claim</option>
+                            <option value="Event">Event</option>
+                        </select>
+                    </div>
+                    <div class="physics-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="physics-switch" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <span class="switch-label">Physics Force</span>
+                    </div>
+                    <button id="zoom-fit-btn" class="btn-icon" title="Fit Graph View"><i class="fa-solid fa-expand"></i></button>
+                </div>
+                
+                <!-- Graph Container -->
+                <div class="graph-wrapper">
+                    <div id="ontology-graph"></div>
+                    <div id="graph-loading" class="graph-overlay hidden">
+                        <div class="spinner"></div>
+                        <p>Compiling Brain Map...</p>
+                    </div>
+                    <!-- Empty State -->
+                    <div id="graph-empty" class="graph-overlay hidden">
+                        <div class="empty-state-content">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                            <h3>No Data Ingested Yet</h3>
+                            <p>Upload files or contracts via the sidebar panel to generate the brain map ontology.</p>
+                            <button id="empty-state-upload-btn" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Upload Documents</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Legal Copilot, Ingestion & Details -->
+            <section class="panel-right">
+                <!-- Tab Headers -->
+                <div class="tab-headers">
+                    <button class="tab-btn active" data-tab="tab-copilot"><i class="fa-solid fa-gavel"></i> Copilot Chat</button>
+                    <button class="tab-btn" data-tab="tab-details"><i class="fa-solid fa-circle-info"></i> Node Details</button>
+                    <button class="tab-btn" data-tab="tab-documents"><i class="fa-solid fa-folder-open"></i> Documents (<span id="doc-count">0</span>)</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-contents">
+                    
+                    <!-- Tab 1: Copilot Chat (Default) -->
+                    <div id="tab-copilot" class="tab-pane active">
+                        <div class="copilot-container">
+                            <div class="copilot-info">
+                                <i class="fa-solid fa-circle-nodes"></i>
+                                <span>Use this workspace to query connections, verify opposition claims, and validate obligations. GLM 5.2 will use the entire ontology graph as direct context.</span>
+                            </div>
+                            <!-- Chat Log -->
+                            <div class="chat-history" id="chat-history">
+                                <div class="chat-message system">
+                                    <div class="message-content">
+                                        Hello. I am the GLM 5.2 Legal Ontology Copilot. I have parsed all your contracts, corporate files, and claims to compile a connection map. 
+                                        <br><br>
+                                        Ask me to verify any opposition claim, trace pathways between organizations, or extract obligations.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Suggested Prompts -->
+                            <div class="suggested-queries">
+                                <span>Quick Queries:</span>
+                                <div class="query-tags">
+                                    <button class="tag-query">Verify opposition claim of non-affiliation</button>
+                                    <button class="tag-query">Trace the contracting path of Acme Corp</button>
+                                    <button class="tag-query">Identify all active claims and disputes</button>
+                                    <button class="tag-query">Find all contract signing events and dates</button>
+                                </div>
+                            </div>
+                            <!-- Chat Input -->
+                            <div class="chat-input-wrapper">
+                                <textarea id="chat-input" placeholder="Verify opposition claims or query relationships..." rows="2"></textarea>
+                                <button id="send-query-btn" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Node Details -->
+                    <div id="tab-details" class="tab-pane">
+                        <div id="details-view-empty" class="details-empty">
+                            <i class="fa-solid fa-mouse-pointer"></i>
+                            <p>Click on any node or connection in the brain map to view verified facts, dates, parent organizations, and source contract citations.</p>
+                        </div>
+                        <div id="details-view-content" class="details-content hidden">
+                            <div class="details-header">
+                                <div class="details-badge" id="details-type">Organization</div>
+                                <h2 id="details-name">Acme Corp</h2>
+                            </div>
+                            <div class="details-section">
+                                <h3><i class="fa-solid fa-file-text"></i> Summary / Description</h3>
+                                <p id="details-desc">Entity description here.</p>
+                            </div>
+                            <div class="details-section">
+                                <h3><i class="fa-solid fa-link"></i> Connections</h3>
+                                <ul id="details-connections" class="connection-list">
+                                    <!-- Populated dynamically -->
+                                </ul>
+                            </div>
+                            <div class="details-section">
+                                <h3><i class="fa-solid fa-folder-closed"></i> Source Documents</h3>
+                                <div id="details-docs" class="doc-badge-list">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Documents Management -->
+                    <div id="tab-documents" class="tab-pane">
+                        <div class="documents-pane">
+                            <!-- Ingestion Area -->
+                            <div class="upload-zone" id="upload-zone">
+                                <input type="file" id="file-uploader" multiple accept=".pdf,.docx,.txt,.md" style="display: none;">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <h3>Upload Corporate/Legal Papers</h3>
+                                <p>Supports PDF, DOCX, TXT, MD</p>
+                                <button id="browse-btn" class="btn btn-secondary btn-sm">Browse Files</button>
+                            </div>
+                            <!-- Ingestion Progress -->
+                            <div id="upload-status" class="upload-status hidden">
+                                <div class="spinner spinner-sm"></div>
+                                <span id="upload-status-text">Uploading contract_v2.pdf...</span>
+                            </div>
+
+                            <!-- Document List -->
+                            <div class="document-list-section">
+                                <h3>Ingested Case Files</h3>
+                                <ul class="document-list" id="document-list">
+                                    <li class="doc-item empty">No files uploaded.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- BYOK Key Modal -->
+    <div id="byok-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-key"></i> Nvidia NIM API Configuration</h2>
+                <button class="modal-close-btn" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Enter your <strong>Nvidia NIM API Key</strong> to connect this dashboard directly to the GLM 5.2 reasoning engine. The key will be stored locally in the server's environment configuration.</p>
+                <div class="input-field">
+                    <label for="api-key-input">Nvidia NIM API Key:</label>
+                    <div class="input-password-wrapper">
+                        <input type="password" id="api-key-input" placeholder="nvapi-...">
+                        <button id="toggle-key-visibility" class="btn-icon-field"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="modal-note">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <span>Get a free API key at <a href="https://build.nvidia.com" target="_blank">build.nvidia.com</a>. NVIDIA provides developer credits to test GLM 5.2.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-key-btn" class="btn btn-secondary">Cancel</button>
+                <button id="save-key-btn" class="btn btn-primary">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Project Modal -->
+    <div id="project-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-folder-plus"></i> Create New Case File</h2>
+                <button class="modal-close-btn" id="project-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Define a new separated case or client folder. All contracts, ontology maps, and timelines will be isolated inside this database folder.</p>
+                <div class="input-field">
+                    <label for="project-name-input">Case / Client Name:</label>
+                    <input type="text" id="project-name-input" placeholder="e.g., Epic vs Apple, Acme Patent Disputes" style="width: 100%; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 12px; color: var(--text-primary); font-family: var(--font-body); font-size: 13px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-project-btn" class="btn btn-secondary">Cancel</button>
+                <button id="save-project-btn" class="btn btn-primary">Create Case</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Logic -->
+    <script type="text/javascript" src="app.js"></script>
+</body>
+</html>
