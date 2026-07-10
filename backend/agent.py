@@ -20,7 +20,7 @@ def print_banner(project=None):
     proj_display = f"ACTIVE CASE: {project.upper() if project else 'DEFAULT'}"
     banner = f"""
 ======================================================================
-           GLM 5.2 - LEGAL ONTOLOGY CO-PILOT AGENT
+           LEOW AGENT: Autonomous Legal Intelligence (GLM 5.2)
            {proj_display}
 ======================================================================
 """
@@ -198,7 +198,7 @@ def serve_cmd(port=8000, host="127.0.0.1", active_proj=None):
 def main():
     # We parse the global --project flag before subparsers, or combine them
     # Custom parser structure so that global options work alongside subcommands
-    parser = argparse.ArgumentParser(description="GLM 5.2 Legal Ontology CLI Agent")
+    parser = argparse.ArgumentParser(description="Leow Agent: Autonomous Legal Intelligence CLI")
     parser.add_argument("--project", "-p", help="Specify the case/project name to run commands on")
     
     subparsers = parser.add_subparsers(dest="command", help="Available commands")

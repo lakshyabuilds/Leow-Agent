@@ -19,7 +19,7 @@ from backend.ontology_engine import (
     get_project_docs_dir
 )
 
-app = FastAPI(title="Legal Ontology Multi-Project API")
+app = FastAPI(title="Leow Agent Multi-Project API")
 
 # Enable CORS for frontend development
 app.add_middleware(

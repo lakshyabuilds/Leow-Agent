@@ -133,7 +133,7 @@ def get_api_key(prompt_if_missing=True):
         print("\n" + "="*60)
         print(" NVIDIA NIM API KEY NOT FOUND")
         print("="*60)
-        print("To use the GLM 5.2 Legal Ontology Agent, you need an NVIDIA NIM API key.")
+        print("To use the Leow Agent (GLM 5.2), you need an NVIDIA NIM API key.")
         print("Get one for free at: https://build.nvidia.com")
         api_key = input("Enter your NVIDIA API Key: ").strip()
         if api_key:
