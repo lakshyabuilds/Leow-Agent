@@ -54,9 +54,28 @@ This document outlines exactly *how* you can contribute based on your role, what
 
 ## Standard Pull Request Process
 
+```mermaid
+graph TD
+    A[Fork Repository] --> B[Branch: feat/your-feature]
+    B --> C[Write Code & Tests]
+    C --> D[Update Documentation]
+    D --> E[Submit Pull Request]
+    E --> F[Code Review within 48h]
+    F -->|Approved| G[Merge into Main]
+    F -->|Changes Needed| C
+```
+
 1.  **Fork & Branch**: Fork the repository and create a branch (`feat/your-feature-name` or `fix/your-fix`).
 2.  **Code Standards**: Ensure your Python follows PEP 8 and JavaScript is modern ES6+.
 3.  **Document**: If you add a feature, update the `README.md` and `tutorial.md` accordingly.
 4.  **Submit PR**: Open a Pull Request and clearly explain *what* problem it solves and *how* to test it.
 
 We review all PRs within 48 hours. Welcome to the team!
+
+## Development Setup
+```bash
+git clone https://github.com/lakshyabuilds/Leow-Agent.git
+cd Leow-Agent
+pip install -r requirements.txt
+python backend/agent.py serve
+```

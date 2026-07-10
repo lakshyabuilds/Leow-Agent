@@ -4,6 +4,19 @@ Welcome to the Leow Agent tutorial. This guide will walk you through setting up 
 
 Whether you are a solo practitioner preparing for a deposition or a corporate legal engineer building an automated pipeline, this guide will show you how to leverage the Leow Agent to instantly improve your firm's capabilities.
 
+```mermaid
+graph LR
+    A[Legal Data] --> B{Choose Agent Interface}
+    
+    B -->|Web Dashboard| C[Visual Analysis]
+    C --> D[Graph Interaction]
+    C --> E[Drag-and-Drop Ingest]
+    
+    B -->|Terminal CLI| F[Automation Pipeline]
+    F --> G[Batch Ingestion]
+    F --> H[Headless Querying]
+```
+
 ---
 
 ## Part 1: The Web Dashboard Agent (For Attorneys)

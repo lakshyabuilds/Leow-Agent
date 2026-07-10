@@ -83,8 +83,8 @@ The Leow Agent is not merely a theoretical framework; it is engineered for immed
 
 ### 5.2 Setup Instructions
 ```bash
-git clone https://github.com/Techiral/legal-ontology-agent.git
-cd legal-ontology-agent
+git clone https://github.com/lakshyabuilds/Leow-Agent.git
+cd Leow-Agent
 pip install -r requirements.txt
 ```
 
