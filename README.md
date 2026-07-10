@@ -1,7 +1,9 @@
 # Leow Agent: Autonomous Legal Intelligence and Knowledge Graph Distillation
 
-**Author**: Lakshya Gupta (Techiral)  
-**Keywords**: *Autonomous Agents, Legal Tech, E-Discovery, Knowledge Graphs, GLM 5.2, Natural Language Processing, Privacy-Preserving Architecture, Bring-Your-Own-Key (BYOK).*
+**Author:** Lakshya Gupta (Techiral)  
+**Affiliation:** Independent Tech Researcher & Full-Stack Developer | [LinkedIn](https://www.linkedin.com/in/techiral) | [GitHub](https://github.com/lakshyabuilds)  
+**Socials:** [Instagram](https://www.instagram.com/lakshya.build) | [YouTube (@techiral)](https://www.youtube.com/@techiral)  
+**Keywords:** *Autonomous Agents, Legal Tech, E-Discovery, Knowledge Graphs, GLM 5.2, Natural Language Processing, Privacy-Preserving Architecture, Bring-Your-Own-Key (BYOK).*
 
 [![Deploy to Production](https://img.shields.io/badge/Deploy-Production_Ready-black?style=flat-square)](#)
 [![Model](https://img.shields.io/badge/Model-GLM--5.2-white?logo=nvidia&style=flat-square&labelColor=black)](https://build.nvidia.com)
